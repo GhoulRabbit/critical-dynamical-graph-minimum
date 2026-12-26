@@ -1,0 +1,613 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Exp}{Exp}
+\DeclareMathOperator{\Leb}{Leb}
+\hypersetup{pdftitle={The minimum of the largest component in the critical dynamical Erdős–Rényi graph},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The minimum of the largest component in the\\
+critical dynamical Erdős–Rényi graph\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+\begin{abstract}
+We answer the fourth question of Roberts and Şengül on exceptional times in the critical dynamical Erdős–Rényi graph. With edge density $1/n$ and refresh rate one, the minimum size of the largest component over a unit time interval is asymptotic in probability to $1.520178\ldots\,(n/\log n)^{2/3}$, with an explicit constant. We give the limit throughout the critical window for edge refresh rates $n^\gamma$, $\gamma>-1/3$, and determine the occupation exponent above the limiting minimum. For processes independent across graph sizes we determine the range of the pointwise lower limit and the Hausdorff dimension of every level set. Our sharp lower-tail estimate for weighted random graphs gives, for the ordinary graph, $\log\Prob(L_n(0)\le k)\sim-I n k^{-3/2}$ whenever $k\to\infty$ and $k=o(n^{2/3})$. We compute $I$ from Brownian excursions and use the reciprocal of the drift magnitude to control arbitrarily late excursions.
+\end{abstract}
+
+\section{The dynamical minimum}
+
+Roberts and Şengül \cite[Section 1.1]{RS} asked how small the largest component of a critical dynamical Erdős–Rényi graph becomes over one unit of time. This is the fourth question following their Theorem 1.1. The first question, concerning the maximum, was recently answered by Bhamidi, Budhiraja and Ray \cite{BBR} and by Fernley, Kolesnik and Roberts \cite{FKR}. At density $1/n$ and rate one, the maximum is asymptotic to $(8/3)^{1/3}n^{2/3}(\log n)^{1/3}$ in probability. Bhamidi, Budhiraja and Ray \cite[Section 1.1]{BBR} explicitly leave the minimum open.
+
+Let $G_n(0)$ have the $G(n,p)$ law with
+\[
+                 p=\frac{1+\lambda n^{-1/3}}n,\qquad \lambda\in\R.
+\]
+Each unordered pair of vertices has an independent Poisson clock of rate $n^\gamma$. At each ring its edge indicator is replaced by an independent Bernoulli variable of mean $p$. Write $L_n(t)$ for the number of vertices in a largest component at time $t$. Define
+\begin{equation}\label{eq:const}
+ \int_0^1(e^{s_*v}-1)v^{-3/2}\,dv=2,\qquad
+ I=\frac{2e^{s_*}}{3\sqrt{2\pi}},\qquad d_n=(n/\log n)^{2/3}.
+\end{equation}
+The integral is strictly increasing from zero to infinity on the positive half-line, so that $s_*$ is well defined. Numerically $s_*=0.85403265\ldots$ and $I=0.62477044\ldots$.
+
+\begin{theorem}\label{th:main}
+For fixed $\lambda\in\R$ and $\gamma>-1/3$, put $\zeta=\gamma+1/3$. Then
+\[
+       \frac{1}{d_n}\inf_{0\le t\le1}L_n(t)
+         \ \xrightarrow{\Prob}\ (I/\zeta)^{2/3}.
+\]
+More precisely, for $A>0$ put $\rho=I A^{-3/2}$ and
+$\cA_n(A)=\{t\in[0,1]:L_n(t)\le A d_n\}$.
+If $\rho>\zeta$, then $\Prob(\cA_n(A)\ne\varnothing)\to0$.
+If $\rho<\zeta$, then for each $\eta>0$,
+\[
+  \Prob\big(n^{-\rho-\eta}\le\Leb(\cA_n(A))\le n^{-\rho+\eta}\big)
+  \longrightarrow1 .
+\]
+\end{theorem}
+
+At rate one the limit is $(3I)^{2/3}=1.52017815\ldots$. The result for other rates also gives the time needed to see a small largest component. Indeed, in the rate-one process let $\tau_n(A)=\inf\{t\ge0:L_n(t)\le A d_n\}$. For each $\eta>0$,
+\[
+ \Prob\big(n^{\rho-1/3-\eta}<\tau_n(A)\le n^{\rho-1/3+\eta}\big)
+ \longrightarrow 1 .
+\]
+Apply the theorem after changing the speed of the clocks, first with $0<\eta<\rho$ and then by inclusion for larger $\eta$.
+
+Theorem~\ref{th:spectrum} gives a second description of the low values. For instance, take independent rate-one processes at sizes $n=2^k$. At almost every time the lower limit of $L_n(t)/d_n$ is infinite. Yet it equals $(3I)^{2/3}$ on a dense set, and for every $x>1$ the times where it equals $x(3I)^{2/3}$ have Hausdorff dimension $1-x^{-3/2}$. We obtain the full spectrum for an arbitrary increasing sequence of sizes.
+
+The difficulty already appears in estimating one conditional probability. Suppose $A$ is such that the event at a fixed time has probability $n^{-0.32+o(1)}$. At rate one we can sample a little more than $n^{0.32}$ times at spacings above the noise-sensitivity scale $n^{-1/3}$ of Lubetzky and Peled \cite{LP}. An additive $o(1)$ approximation to independence could lose the whole probability at each step. Following the conditional strategy of Bhamidi, Budhiraja and Ray \cite[Sections 1.2 and 3]{BBR} for the maximum, we estimate the probability given the previous graph, outside a set of stationary probability $o(1)$. We need no rate for this exceptional set.
+
+\subsection{The weighted lower tail}
+
+For a positive vector $\mathbf w=(w_i)_{i=1}^N$ and $q>0$, let $W(\mathbf w,q)$ have independent edges with probabilities $1-\exp(-qw_iw_j)$ for $i\ne j$. The mass of a component is the sum of its vertex weights. Write $H(\mathbf w,q)$ for the largest component mass. The following estimate will apply both at a fixed time and after conditioning on the components shared by two observations.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{th:weighted}
+Consider any sequence of finite weight vectors and parameters $q>0$ indexed by $n$. Suppose $a=a_n\to0$ is positive and, writing $b_i=qw_i$, assume
+\begin{equation}\label{eq:weight}
+  J_*=\frac{\max_i b_i}{\sqrt a}\to0,\qquad
+  \sum_i b_i^3\to1,\qquad
+  \sqrt a\left(\sum_i b_i^2-q\right)\to0 .
+\end{equation}
+Then, with $T=a^{-3/2}$,
+\begin{equation}\label{eq:weighted}
+                 \log\Prob(H(\mathbf w,q)\le a)=-(I+o(1))T .
+\end{equation}
+\end{theorem}
+
+The estimate is uniform on any family for which both $a\to0$ and the limits in \eqref{eq:weight} hold uniformly, by applying it to any sequence of choices from that family. In particular we get a sharp exponent throughout the growing lower-tail range in the ordinary random graph.
+
+\begin{corollary}\label{cor:static}
+If $p=(1+\lambda n^{-1/3})/n$ with bounded $\lambda$, and $k=k_n\to\infty$ with $k=o(n^{2/3})$, then
+\begin{equation}\label{eq:static}
+             \log\Prob(L_n(0)\le k)=-(I+o(1))\,n k^{-3/2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $w_i=n^{-2/3}$ for $1\le i\le n$, $q=-n^{4/3}\log(1-p)=n^{1/3}+\lambda+O(n^{-2/3})$ and $a=k n^{-2/3}$. Then $J_*\sim k^{-1/2}$, $\sum b_i^3\to1$ and $\sum b_i^2-q=\lambda+o(1)$. Theorem~\ref{th:weighted} applies with $T=n k^{-3/2}$.
+\end{proof}
+
+Pittel \cite{Pittel} studied the lower tail in the limiting critical distribution. De Ambroggio \cite[Section 1 and Theorem 1.1(1)]{DA} gives an upper bound $\exp(-c n k^{-3/2})$ with an unspecified $c>0$ in the range of Corollary~\ref{cor:static}. Formula \eqref{eq:static} gives matching logarithmic bounds with the exact constant. For the dynamics we need the weighted result itself. We use the exponential exploration of Limic \cite{Limic}, also used in \cite{BBR}. An upper-tail event can be witnessed by one long excursion. The event in \eqref{eq:weighted} constrains every excursion, including those crossing the boundaries of any subdivision of the exploration.
+
+We first deduce Theorem~\ref{th:main} from Theorem~\ref{th:weighted}. Sections~\ref{sec:brownian} and~\ref{sec:rate} identify the cost of forbidding long excursions at a fixed drift. We then estimate the exploration on intervals short enough for the drift to be nearly constant, keeping track of the work remaining at each boundary.
+
+\section{Transfer from weighted graphs to the dynamics}
+
+Taking $k=A d_n$ in Corollary~\ref{cor:static}, uniformly for $\lambda$ in a bounded interval, gives
+\begin{equation}\label{eq:single}
+             \Prob(L_n(0)\le A d_n)=n^{-\rho+o(1)} .
+\end{equation}
+Stationarity and Markov's inequality give the upper bound on the occupation time.
+
+For the assertion about an empty time set we must control all times between observations. Cover $[0,1]$ by $\lceil n^\zeta\rceil$ intervals of length at most $n^{-\zeta}$. On each interval retain the edges present at its start whose clocks do not ring on the interval. The retained graph is contained in every graph on the interval and stochastically dominates $G(n,p e^{-n^{-1/3}})$. This last parameter remains in a bounded critical window. By \eqref{eq:single} and a union bound,
+\[
+             \Prob(\cA_n(A)\ne\varnothing)\le n^{\zeta-\rho+o(1)} .
+\]
+
+\subsection{Two observations and the common subgraph}
+
+Suppose $\rho<\zeta$. Choose $0<\alpha<1/3$ with $\gamma+\alpha>\rho$. With spacing $\Delta=n^{-\gamma-\alpha}$, each edge is refreshed between observations with probability $\eps=1-e^{-n^{-\alpha}}$. Define
+\[
+             p_1=\eps p,\qquad
+             p_0=\frac{(1-\eps)p}{1-\eps p}.
+\]
+By the coupling of Lubetzky and Peled \cite[Observation 2.1 and Section 3]{LP}, a stationary pair of graphs at spacing $\Delta$ has the joint law of
+\[
+                    (G_0\cup G'_1,\ G_0\cup G'_2),
+\]
+where $G_0\sim G(n,p_0)$ and $G'_1,G'_2\sim G(n,p_1)$ are independent. Indeed each marginal has edge probability $p$, and the probability of absence followed by presence is $(1-p)p_1$ in both constructions. Different edges are independent.
+
+Let $C_i$ be the components of $G_0$. Conditional on $G_0$, each of the two observations, with the $C_i$ contracted and their sizes rescaled, is a copy of $W(\mathbf w,q)$ with
+\begin{equation}\label{eq:contract}
+             w_i=n^{-2/3}|C_i|,\qquad q=-n^{4/3}\log(1-p_1).
+\end{equation}
+The two copies are conditionally independent. This follows by testing the $|C_i||C_j|$ potential edges between each pair of components. Put $\sigma_j=\sum_i w_i^j$ and $d=n\eps^3$. Here $d=n^{1-3\alpha+o(1)}$ and $q\sim n^{1/3-\alpha}$. Lemma 4.2 of \cite{LP} gives, with probability tending to one,
+\begin{equation}\label{eq:LP}
+  \left|\frac{\sigma_3}{\sigma_2^3}-1\right|<d^{-1/5},\quad
+  \left|q-\frac1{\sigma_2}-\lambda\right|<d^{-1/15},\quad
+  \frac{\max_i w_i}{\sigma_2}<4d^{-1/3}\log d.
+\end{equation}
+In particular $q\sigma_2=1+O(1/q)$. Since
+\[
+ \sum_i b_i^2-q=q\sigma_2(q-1/\sigma_2),\qquad
+ \sum_i b_i^3=(q\sigma_2)^3\,\frac{\sigma_3}{\sigma_2^3},
+\]
+the bounds in \eqref{eq:LP} imply \eqref{eq:weight} uniformly with $a=A(\log n)^{-2/3}$. Indeed $\max b_i=O(d^{-1/3}\log d)$, $\sum b_i^2-q=O(1)$ and $\sum b_i^3=1+o(1)$. Theorem~\ref{th:weighted} now gives a deterministic sequence $\delta_n\downarrow0$ such that on \eqref{eq:LP} the conditional probability of a small largest component in the second graph is at least $n^{-\rho-\delta_n}$.
+
+Call a graph $g$ good if the probability of \eqref{eq:LP} conditional on $G_0\cup G'_1=g$ is at least $1/2$. The stationary probability of a graph which is not good is at most twice the failure probability in \eqref{eq:LP}, hence is $o(1)$. For every good $g$, the transition law therefore satisfies
+\begin{equation}\label{eq:conditional}
+ \Prob(L_n(t+\Delta)\le A d_n\mid G_n(t)=g)
+        \ge r_n,\qquad r_n=\tfrac12 n^{-\rho-\delta_n}.
+\end{equation}
+The two-graph representation was used only to estimate a single transition. We now work with the original Markov process.
+
+\subsection{The occupied time}
+
+Fix $v\in[0,\Delta)$ and let $J=\lfloor1/\Delta\rfloor-1$. Observe the graph at $v+j\Delta$, $0\le j\le J$. For $1\le j\le J$ let $Y_j$ indicate that the $j$th observation has $L_n\le A d_n$, and let $u_j$ be its conditional expectation given all observations up to $j-1$. With probability $1-o(1)$ at least $J/2$ of the preceding graphs are good, by stationarity and Markov's inequality applied to the number of bad graphs. On that event $\sum_{j=1}^J u_j\ge Jr_n/2$ by \eqref{eq:conditional}. Iterated conditioning gives
+\[
+ \E\exp\left\{-\sum_{j=1}^J Y_j+(1-e^{-1})\sum_{j=1}^J u_j\right\}\le1,
+\]
+since conditionally the expectation of $e^{-Y_j}$ is $1-(1-e^{-1})u_j$. As $Jr_n\to\infty$ and $(1-e^{-1})/2>1/4$, we obtain
+\[
+                  \Prob\left(\sum_{j=1}^J Y_j<Jr_n/4\right)=o(1)
+\]
+uniformly in $v$. By Fubini's theorem the expected measure of offsets for which this bound on the count fails is $o(\Delta)$. With probability tending to one, at least half the offsets give the desired count. Integrating the count over these offsets gives
+\[
+                 \Leb(\cA_n(A))\ge \Delta Jr_n/8=n^{-\rho+o(1)}
+\]
+with probability tending to one. This proves the occupation estimate. Taking $A$ on either side of $(I/\zeta)^{2/3}$ proves the convergence of the minimum in Theorem~\ref{th:main}.
+
+\section{Excursions on a finite interval}\label{sec:brownian}
+
+For a path $f$ with $f(0)=0$, write
+\[
+       D_f(s)=\inf_{0\le r\le s} f(r),\qquad R_f(s)=f(s)-D_f(s).
+\]
+Our paths are continuous or have only positive jumps and continuous running infimum. Think of $R_f$ as the work in a queue started empty. Fix $L\ge2$ and $\delta=1/4$. Define the following tests on $[0,L]$.
+\begin{align}
+  &D_f(s+1)<D_f(s)\quad(0\le s\le L-1), \label{eq:drops}\\
+  &D_f(\delta)<-1, \label{eq:start}\\
+  &D_f(L)<D_f(L-\delta), \label{eq:end}\\
+  &R_f(L)<1. \label{eq:remain}
+\end{align}
+Write $F_L$ for the intersection of all four tests. We also use a weaker test $N_L$ requiring that there be no closed subinterval of length greater than one on which the infimum of $R_f$ is strictly positive.
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:join}
+Consider a queue with positive jumps and linear decrease between jumps, reflected at zero. If all its busy periods have length at most one, the increment path on every interval of length $L$ satisfies $N_L$. Conversely, suppose the workload at the start of an interval is at most one and its increment path satisfies $F_L$. Then the queue clears within the first $\delta$ units of time, clears again in the last $\delta$ units, and finishes with workload less than one. Every busy period contained in this interval has length at most one.
+\end{lemma}
+
+\begin{proof}
+With initial workload $z\ge0$, the reflected workload is
+$f(s)-\min\{-z,D_f(s)\}$, which dominates $R_f(s)$. This proves necessity. If $z\le1$, the infimum falls below $-z$ by time $\delta$ under \eqref{eq:start}, and from then on the two workloads agree. For $s<\delta$ the infimum at $s+1$ is strictly below $-z$ and, by \eqref{eq:drops}, strictly below $D_f(s)$. Thus on every unit interval the regulating minimum $\min\{-z,D_f\}$ strictly decreases. Such a decrease requires idle time. The last two tests give the final clearance and workload.
+\end{proof}
+
+In particular an excursion crossing the boundary of two successful intervals has length at most $2\delta$. The strict tests cost little on long intervals, as we next show.
+
+Let $W$ be standard Brownian motion, let $Y_x(s)=W(s)-xs$ for $x\ge0$, and put
+\[
+ q_L(x)=\Prob\big(D_{Y_x}(s+1)<D_{Y_x}(s)\text{ for all }0\le s\le L-1\big).
+\]
+
+\begin{lemma}\label{lem:comparison}
+For each $L\ge2$, $q_L$ is continuous, positive and nondecreasing on $[0,\infty)$. There exists an absolute $c_0>0$ such that
+\begin{equation}\label{eq:comparison}
+    \Prob(Y_x\in N_L)=q_L(x),\qquad
+    \Prob(Y_x\in F_L)\ge (c_0/L)q_L(x)\quad (x\ge0).
+\end{equation}
+The event $F_L$ is open at its continuous members in the uniform topology, and $N_L$ is closed in that topology.
+\end{lemma}
+
+\begin{proof}
+A plateau of the running minimum is a maximal interval of positive length on which it is constant, clipped to $[0,L]$. Almost surely $R_{Y_x}$ is positive in the interior of every plateau. Otherwise the minimum on an interval $[0,r]$ with rational $r$ later in the same plateau would be attained twice. We use here uniqueness of the Brownian minimizer on each fixed interval, which also holds with drift by absolute continuity.
+
+Almost surely no clipped plateau has length exactly one. To see this for plateaus ending before $L$, take a rational time in the interior. The starting time and height of its plateau are known from the past at that rational time. The remaining time until the path returns to that height has a continuous hitting-time distribution. Take the union over rational times. A plateau ending at $L$ with length one would require a record minimum at the fixed time $L-1$, an event of probability zero. These facts prove the first equality in \eqref{eq:comparison}. They also show that \eqref{eq:drops} is a Brownian continuity event. Indeed, on success the continuous difference $D_f(s)-D_f(s+1)$ has a strictly positive minimum on a compact set. On failure there is almost surely a compact interval of length greater than one with reflection bounded away from zero. Both properties persist under small uniform changes of the path. The same observations give the asserted openness and closedness, using the uniform continuity of the reflection map.
+
+Each of \eqref{eq:drops}--\eqref{eq:remain} persists when a nondecreasing function vanishing at zero is subtracted from the path. For instance a new strict minimum below all values up to $s$ remains strictly below them. This proves monotonicity in $x$. Continuity of $q_L$ follows from the continuity event just proved, and positivity follows by considering a small uniform neighborhood of a strictly decreasing linear path, which has positive Brownian probability.
+
+The four events are positively associated. For polygonal approximations along a uniform mesh they are decreasing events in the independent Gaussian increments, so the product inequality for independent coordinates applies. It passes to the Brownian paths by uniform convergence. For \eqref{eq:start} and \eqref{eq:remain} the boundary values have probability zero by the reflection principle and absolute continuity. For \eqref{eq:end}, compare the minima on $[0,L-\delta]$ and $[L-\delta,L]$. They are distinct almost surely by uniqueness and the absence of an atom at $L-\delta$ in the time of the minimum.
+
+It remains to bound the last three probabilities at $x=0$. The probability of \eqref{eq:start} is a positive constant. The arcsine law for the time of the minimum gives a lower bound $cL^{-1/2}$ for \eqref{eq:end}. The same bound holds for \eqref{eq:remain} since $R_W(L)$ has the law of $|W(L)|$ by time reversal and reflection. Multiplication gives \eqref{eq:comparison}.
+\end{proof}
+
+\section{The cost at a constant drift}\label{sec:rate}
+
+\begin{proposition}\label{prop:rate}
+Set $c=(2\pi)^{-1/2}$ and $\nu_x(dt)=c t^{-3/2}e^{-x^2t/2}\,dt$ for $t>0$. There is a unique $\theta(x)>0$ satisfying
+\begin{equation}\label{eq:root}
+   \int_0^1(e^{\theta(x)t}-1)\nu_x(dt)=\int_1^\infty\nu_x(dt).
+\end{equation}
+For every $x\ge0$,
+\[
+         \lim_{L\to\infty}L^{-1}\log q_L(x)=-\theta(x),
+           \qquad \int_0^\infty\theta(x)\,dx=I .
+\]
+\end{proposition}
+
+\begin{proof}
+We first compute the exponential rate for a long interval. Parameterize the descending records of $Y_x$ by their depth and write
+\[
+           \tau(u)=\inf\{s\ge0:Y_x(s)<-u\},\qquad u\ge0 .
+\]
+This right-continuous inverse has stationary independent increments by the strong Markov property. For $v>0$, with $r=\sqrt{x^2+2v}-x$, the martingale $\exp(-rY_x(s)-vs)$ stopped on reaching $-u$ is bounded by $e^{ru}$. The first hitting time and the first strict passage time agree almost surely at each deterministic level. Thus
+\[
+ \E e^{-v\tau(u)}
+      =e^{-u(\sqrt{x^2+2v}-x)}
+      =\exp\left\{-u\int_0^\infty (1-e^{-vt})\nu_x(dt)\right\}.
+\]
+The integral follows by differentiating in $v$ and using its value at zero. Hence the process has the law of the sum of jump sizes in a Poisson point process on depth and size with intensity $du\,\nu_x(dt)$. Indeed this sum is finite on bounded depth intervals since $\int(1\wedge t)\nu_x(dt)<\infty$, and the Laplace transforms of all increments agree. Right continuity gives equality of path laws.
+
+The jump sizes of the inverse are exactly the plateau lengths of the running minimum. Split off jumps larger than one. Their first depth $E$ has exponential law of rate $\lambda_x=\int_1^\infty\nu_x(dt)$ and is independent of the process $S$ formed from the other jumps. The first plateau longer than one starts at time $S(E)$, since $S$ has no jump at the independent depth $E$. The plateau criterion in Lemma~\ref{lem:comparison} now gives
+\begin{equation}\label{eq:SE}
+                     q_L(x)=\Prob(S(E)>L-1).
+\end{equation}
+There are almost surely no jumps of size exactly one. Equality at the clipping time has probability zero by the same plateau criterion.
+
+Write $\psi(z)=\int_0^1(e^{zt}-1)\nu_x(dt)$. This is finite on $\R$, strictly increasing, and tends to infinity as $z\to\infty$. Thus $\psi(\theta)=\lambda_x$ has the unique positive solution $\theta=\theta(x)$. For $0<z<\theta$,
+\[
+                 \E e^{zS(E)}=\frac{\lambda_x}{\lambda_x-\psi(z)} .
+\]
+The exponential Markov bound followed by $z\uparrow\theta$ gives the upper bound on the rate. For the lower bound fix $\eps>0$, set $y=L-1$ and take $u=(1+\eps)y/\psi'(\theta)$. Tilt the law of $S(u)$ by the density $e^{\theta S(u)-u\psi(\theta)}$. The tilted mean is $(1+\eps)y$ and the variance is $u\psi''(\theta)=O(y)$. With tilted probability tending to one, $y<S(u)\le(1+2\eps)y$. Restricting to this event and to $E>u$ gives
+\[
+ \Prob(S(E)>y)
+ \ge e^{-\lambda_x u+u\psi(\theta)-\theta(1+2\eps)y}(1-o(1)).
+\]
+The first two terms in the exponent cancel. Letting $\eps\downarrow0$ proves the rate.
+
+To evaluate its integral define, for $v\in\R$,
+\[
+             g(v)=c\left(2-\int_0^1(e^{vt}-1)t^{-3/2}\,dt\right).
+\]
+This function is strictly decreasing, with $g(s_*)=0$. By \eqref{eq:root} and
+$\int_0^\infty c(1-e^{-x^2t/2})t^{-3/2}\,dt=x$, we have
+\[
+                         g(\theta(x)-x^2/2)=x.
+\]
+Thus $\theta(x)$ is the length of the interval from $-x^2/2$ to $g^{-1}(x)$. Integrating its indicator in the reverse order gives
+\begin{equation}\label{eq:area}
+ \int_0^\infty\theta(x)\,dx=
+  \int_{-\infty}^0\!\big(g(v)-\sqrt{-2v}\big)\,dv+\int_0^{s_*}g(v)\,dv .
+\end{equation}
+For $v\le0$, the difference in the first integral is
+$c\int_1^\infty e^{vt}t^{-3/2}\,dt$, so the integral is $2c/3$. Integration by parts in $t$ gives $g(v)-2vg'(v)=2ce^v$. Integrating this identity from $0$ to $s_*$ and using $g(s_*)=0$ yields $3\int_0^{s_*}g(v)\,dv=2c(e^{s_*}-1)$. Substitution in \eqref{eq:area} gives $I$.
+\end{proof}
+
+\section{The exploration with varying drift}\label{sec:explore}
+
+We now prove Theorem~\ref{th:weighted}. Consider a sequence satisfying \eqref{eq:weight}. Let $\xi_i$ be independent exponentials of rates $b_i=qw_i$ and define
+\[
+                  Z(s)=\sum_i w_i{\bf1}_{\{\xi_i\le s\}}-s .
+\]
+The busy periods of $Z$ reflected at its running infimum have the component masses of $W(\mathbf w,q)$ as their lengths in distribution. This is the finite exploration identity of Limic \cite[Proposition 1]{Limic}, see also \cite[Corollary 4.4]{BBR}. To see it directly, when the queue is empty start a component with the first clock to ring among undiscovered vertices. Serve each discovered vertex $i$ for time $w_i$, in order of arrival. During its service, each undiscovered $j$ is discovered independently with probability $1-e^{-b_jw_i}$. The residual clocks are again independent exponentials by memorylessness. These are exactly the tests of edges from $i$ to undiscovered vertices, and service times sum to the component mass.
+
+Rescale time and height by setting
+\begin{equation}\label{eq:walk}
+ X(u)=qZ(au)/\sqrt a
+        =\sum_i\frac{b_i}{\sqrt a}{\bf1}_{\{\xi_i\le au\}}-q\sqrt a\,u .
+\end{equation}
+The event in \eqref{eq:weighted} is that all busy periods of $X$ have length at most one. Let $\cF_u$ be the history of clock rings through time $u$ in \eqref{eq:walk}, and let $V(u)=\{i:\xi_i>au\}$. Define
+\[
+ B(u)=\sqrt a\left(\sum_{i\in V(u)} b_i^2-q\right),\qquad
+ C(u)=\sum_{i\in V(u)} b_i^3,\qquad J_*=\frac{\max_i b_i}{\sqrt a}.
+\]
+In these time units each remaining clock has rate $ab_i$. Consequently
+\begin{equation}\label{eq:mart}
+ \begin{aligned}
+ X(u)&=M(u)+\int_0^u B(s)\,ds,\qquad
+       \langle M\rangle(u)=\int_0^u C(s)\,ds,\\
+ B(u)&=B(0)+M_B(u)-T^{-1}\int_0^u C(s)\,ds,\\
+ C(u)&=C(0)+M_C(u)-a\int_0^u\sum_{i\in V(s)} b_i^4\,ds ,
+ \end{aligned}
+\end{equation}
+where the $M$'s are compensated sums of clock indicators. The jumps of $M$ are at most $J_*$. Both $B$ and $C$ are nonincreasing, and $C(0)\le2$ for large $n$. For $M_B$ the absolute jumps and the rate of predictable quadratic variation are bounded by $J_*^2/T$ and $2J_*^2/T^2$, respectively. For $M_C$ the corresponding bounds are $J_*^3/T$ and $2J_*^4/T^2$. Indeed the two bracket rates are $a^2\sum_{i\in V} b_i^5$ and $a\sum_{i\in V}b_i^7$, and $\max b_i=\sqrt a\,J_*$.
+
+We use the following elementary bound for any such compensated sum $N$ with jumps bounded in absolute value by $j$ and bracket rate at most $v$. For a finite stopping time $u$, deterministic $h,y>0$ and an absolute $c_1>0$,
+\begin{equation}\label{eq:bern}
+ \Prob\left(\sup_{0\le s\le h}|N(u+s)-N(u)|\ge y\mid\cF_u\right)
+ \le 2\exp\left\{-\frac{c_1 y^2}{vh+jy}\right\}.
+\end{equation}
+Indeed, for $0<z\le1/j$ the inequality $e^r-1-r\le r^2$ for $|r|\le1$ shows by compensation that
+$\exp\{\pm z(N(u+s)-N(u))-z^2vs\}$ is a supermartingale in $s$. Stopping at the first crossing in each direction and using $z=y/(2vh+jy)$ proves \eqref{eq:bern}.
+
+\subsection{Regular states}
+
+Fix $H>0$ and put
+\[
+        \eta_n=(2H+5)\left(|B(0)|+|C(0)-1|+\sqrt{J_*}\right)=o(1).
+\]
+Call a state at time $u$ regular if
+\begin{equation}\label{eq:reg}
+         |C(u)-1|\le\eta_n,\qquad |B(u)+u/T|\le\eta_n .
+\end{equation}
+For a deterministic sequence $h_n\to\infty$ we have
+\begin{equation}\label{eq:bad}
+ \Prob(\text{some state in }[0,(H+1)T]\text{ is not regular})\le e^{-h_n T}.
+\end{equation}
+Indeed \eqref{eq:bern} bounds the probability that either $|M_C|$ or $|M_B|$ exceeds $\sqrt{J_*}$ before $(H+1)T$ by $4\exp(-c_H T/J_*)$ for some $c_H>0$. The finite variation term of $C$ is at most $2(H+1)J_*$, which is at most $\sqrt{J_*}$ for large $n$. Thus on the complementary event $\sup|C-1|\le|C(0)-1|+2\sqrt{J_*}$. The error in replacing $T^{-1}\int_0^u C(s)\,ds$ by $u/T$ is at most $(H+1)\sup|C-1|$, giving the bound for $B$.
+
+\begin{lemma}\label{lem:local}
+Fix $L\ge2$ and $H<\infty$. At any deterministic $u$ with $x=u/T\in[0,H]$ and any regular state there, the increment path $f(s)=X(u+s)-X(u)$, $0\le s\le L$, satisfies
+\begin{align}
+ \Prob(f\in N_L\mid\cF_u)&\le q_L(x)+o(1),\label{eq:necessary}\\
+ \Prob(f\in F_L\mid\cF_u)&\ge (c_0/L)q_L(x)-o(1).\label{eq:suff}
+\end{align}
+The errors are uniform in $u$ and the regular state.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider any sequence of regular starting states with $u/T\to x_0\in[0,H]$. Conditionally on each state, the remaining clocks are independent. The mean increment at $s$ is
+\[
+ \sum_{i\in V(u)} \frac{b_i}{\sqrt a}(1-e^{-ab_i s})-q\sqrt a\,s
+       =B(u)s+O(L^2/T)\longrightarrow -x_0s.
+\]
+For $0\le s\le t\le L$ the covariance of the increments at $s,t$ is
+\[
+ \sum_{i\in V(u)} \frac{b_i^2}{a}(1-e^{-ab_i s}) e^{-ab_i t}
+        =s C(u)+O_L(J_*/T)\longrightarrow s .
+\]
+The centered contributions at any finite list of times have norms bounded by a constant times $J_*\to0$. The triangular-array central limit theorem thus gives the finite-dimensional limits of $Y_{x_0}$.
+
+For tightness, \eqref{eq:mart} and \eqref{eq:bern} show that $|B|$ on the next $L$ time units is at most $H+2$ with conditional probability tending to one. For each fixed $y>0$, the probability that the martingale oscillation exceeds $y$ on any cell of a mesh of width $h$ is at most
+\[
+         2(1+L/h)\exp\{-c y^2/(2h+J_* y)\},
+\]
+with an absolute $c>0$, by comparing each value to the left endpoint. Taking $n\to\infty$ and then $h\downarrow0$ gives tightness with continuous limits. Hence $f$ converges to $Y_{x_0}$ in the Skorokhod topology, with uniform convergence in a representation realizing this limit. Apply Lemma~\ref{lem:comparison} and the open and closed set bounds at continuous paths. Continuity of $q_L$ and compactness give the uniform assertions.
+\end{proof}
+
+\subsection{Late excursions}
+
+We must bound the cost of controlling every later excursion independently of the number of remaining vertices. The same clock rings that create fluctuations also make the drift more negative. We bound the cost of each successive interval by the decrease of the reciprocal drift magnitude.
+
+\begin{lemma}\label{lem:late}
+There are absolute $b_0,K_0>0$ with the following property for all sufficiently large $n$. At any deterministic time $u$, suppose the state has $b=-B(u)\ge b_0$ and the workload is at most $b/16$. Conditionally on this state, the probability that the queue clears within $\delta$ and that every busy period starting after $u$ has length at most one is at least
+\begin{equation}\label{eq:late}
+                                \exp(-K_0 T/b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All probabilities and expectations in the next computation are conditional on $\cF_u$. Write $v=C(u)\le2$ and define
+\[
+ G=\left\{\sup_{0\le s\le2}|M(u+s)-M(u)|\le b/32\right\},
+ \qquad D=B(u)-B(u+2)\ge0 .
+\]
+On $G$, for $0\le r\le s\le2-\delta$ we have
+\[
+              X(u+s+\delta)-X(u+r)\le b/16-b\delta=-3b/16
+\]
+by monotonicity of $B$. Thus the queue clears in the first $\delta$ units even with the initial workload, and every subinterval of length $\delta$ contains idle time. At the end the reflected workload is at most $b/16$, since the path has cleared and any increase over an earlier value within the block is bounded by $b/16$. The next block therefore starts with workload at most $(b+D)/16$.
+
+The maximal inequality for the square of the martingale increment gives
+\[
+                  \Prob(G^c)\le c_1' v/b^2
+\]
+with an absolute $c_1'$, since the conditional expected bracket increment is at most $2v$. Also $D$ is a sum of independent Bernoulli contributions of sizes $\sqrt a\,b_i^2$ and probabilities $1-e^{-2ab_i}$ for $i\in V(u)$. As $ab_i\le J_*/T=o(1)$ and each contribution is at most $J_*^2/T$, we have
+\[
+       \frac{v}{T}\le \E D\le \frac{2v}{T},\qquad
+       \E D^2\le(\E D)^2+(J_*^2/T)\E D\le 10v/T^2 .
+\]
+Cauchy--Schwarz gives $\E[D{\bf1}_{G^c}]\le\sqrt{10c_1'}\,v/(Tb)$, while $\E[D{\bf1}_{\{D>b\}}]\le10v/(T^2 b)$. Hence, for a sufficiently large absolute $b_0$,
+\[
+  \E\left[\left.\frac1b-\frac1{b+D}\right|G\right]
+    \ge \frac{\E[D{\bf1}_{G\cap\{D\le b\}}]}{2b^2}
+    \ge \frac{v}{4T b^2}.
+\]
+By Jensen's inequality and $\log\Prob(G)\ge-2c_1'v/b^2$, choosing $K_0\ge8c_1'$ yields
+\[
+         \E\left[{\bf1}_G\exp\left(-\frac{K_0T}{b+D}\right)\right]
+                     \ge \exp\left(-\frac{K_0T}{b}\right).
+\]
+Iterate over consecutive blocks of length two with the updated drift magnitude in each block. Since the final exponential factor is at most one, every finite sequence of successful blocks has probability at least \eqref{eq:late}. Passing to the decreasing intersection proves the same bound for success forever. The clearances within $\delta$ of each boundary and $2\delta<1$ give the stated busy-period bound.
+\end{proof}
+
+\section{The sharp weighted estimate}
+
+\begin{proof}[Proof of Theorem~\ref{th:weighted}]
+Fix $H\ge 2\max(b_0,16)$ with $b_0$ from Lemma~\ref{lem:late}, and fix $L\ge2$. Write $P_n$ for the probability in \eqref{eq:weighted}. On the first $k=\lfloor HT/L\rfloor$ consecutive intervals of length $L$, success requires $N_L$ on every interval by Lemma~\ref{lem:join}. Set $x_j=jL/T$. Using \eqref{eq:necessary} on regular starts and \eqref{eq:bad} gives
+\[
+               P_n\le e^{-h_n T}+
+                 \prod_{j=0}^{k-1}\big(q_L(x_j)+o(1)\big).
+\]
+Indeed, intersect each test with regularity at its start before applying iterated conditioning. The estimates hold for all regular states regardless of earlier tests. The product is at least $\exp(-O_{L,H}(T))$ when the errors are chosen nonnegative, since $q_L(x)\ge q_L(0)>0$. Its logarithm is a Riemann sum up to $o(T)$, so
+\begin{equation}\label{eq:up}
+       \limsup_{n\to\infty}\frac{\log P_n}{T}
+                \le\frac1L\int_0^H\log q_L(x)\,dx .
+\end{equation}
+
+For the reverse bound take $k'=\lceil HT/L\rceil$ intervals of length $L$, requiring $F_L$ on each. Lemma~\ref{lem:join} ensures that every internal busy period has length at most one and each crossing period has length at most $2\delta$. At $u_*=k'L\le(H+1)T$ for large $n$, the workload is less than one. If the state there is regular, then $-B(u_*)\ge H/2$. Lemma~\ref{lem:late} gives a conditional probability at least $\exp(-2K_0T/H)$ of a successful continuation, including a clearance by $u_*+\delta$ for any crossing period.
+
+Let $p_j$ be the lower bound in \eqref{eq:suff} for the interval starting at the $j$th endpoint, using uniform errors, and take $p_{k'}=\exp(-2K_0T/H)$ for the continuation. If $A_j$ denotes success up to endpoint $j$ and $A_{k'+1}$ includes the continuation, then
+\[
+             \Prob(A_{j+1})\ge p_j\Prob(A_j)-e^{-h_n T}
+\]
+by restricting to regular states there. Iterating loses at most $(k'+1)e^{-h_n T}$. This additive error is negligible relative to the product, which is bounded below by $\exp(-O_{L,H}(T))$. The first $k'$ factors again give a Riemann sum. Thus
+\begin{equation}\label{eq:low}
+ \liminf_{n\to\infty}\frac{\log P_n}{T}
+ \ge \frac1L\int_0^H\log q_L(x)\,dx
+       +\frac HL\log(c_0/L)-\frac{2K_0}{H} .
+\end{equation}
+For fixed $H$, send $L$ to infinity in \eqref{eq:up} and \eqref{eq:low}. Proposition~\ref{prop:rate} and the bound $0\le-L^{-1}\log q_L(x)\le-L^{-1}\log q_L(0)$ justify dominated convergence. The cost of the additional boundary tests tends to zero. Sending $H$ to infinity now gives $-I$ on both sides by Proposition~\ref{prop:rate}. This proves \eqref{eq:weighted}.
+\end{proof}
+
+\section{Level sets of the pointwise lower limit}\label{sec:spectrum}
+
+We now take independent graph processes for a fixed sequence of sizes
+$2\le n_1<n_2<\cdots$. Keep $\gamma>-1/3$ and $\lambda$ fixed. Following Fernley, Kolesnik and Roberts \cite[Theorem 2]{FKR}, who considered exceedances above a large threshold, we record the growth of this sequence by
+\[
+       \tau=\inf\left\{b>0:\sum_{k=1}^\infty n_k^{-b}<\infty\right\}\in[0,1].
+\]
+Here we study the exact values of the lower limit
+\[
+                Z_*(t)=\liminf_{k\to\infty}\frac{L_{n_k}(t)}{d_{n_k}},
+                     \qquad 0\le t\le1.
+\]
+Write $\mathcal H^s$ for Hausdorff measure of dimension $s$ and $\dim_{\mathrm H}$ for Hausdorff dimension, with the empty set assigned dimension zero.
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{th:spectrum}
+Put
+\[
+    A_-=\left(\frac I{\tau+\zeta}\right)^{2/3},\qquad
+    A_+=\left(\frac I\tau\right)^{2/3},\qquad
+    D(A)=1-\frac{I A^{-3/2}-\tau}{\zeta},
+\]
+where $A_+=+\infty$ when $\tau=0$. Almost surely all of the following hold simultaneously.
+\begin{enumerate}
+\item The range of $Z_*$ is $[A_-,A_+]$ in the extended real line. Its minimum is attained on a set of Hausdorff dimension zero containing a dense $G_\delta$ subset of $[0,1]$. Its maximum is attained at Lebesgue-almost every time.
+\item For every $A_-<A<A_+$ and every nonempty open interval $J\subset[0,1]$,
+\[
+ \dim_{\mathrm H}\{t\in J:Z_*(t)=A\}=D(A),\qquad
+ \mathcal H^{D(A)}\{t\in J:Z_*(t)=A\}=\infty .
+\]
+\item For every $A>0$,
+\[
+           \dim_{\mathrm H}\left(\limsup_{k\to\infty}\cA_{n_k}(A)\right)
+                   =\min(1,\max(0,D(A))).
+\]
+For $A<A_-$ the sets $\cA_{n_k}(A)$ are eventually empty.
+\end{enumerate}
+\end{theorem}
+
+For example, if $n_k=2^k$ and $\gamma=0$, the minimum of $Z_*$ is $(3I)^{2/3}$. For every $x>1$ the level $x(3I)^{2/3}$ has dimension $1-x^{-3/2}$, whereas almost every time has $Z_*=+\infty$. For the sequence of all sizes, $\tau=1$ and the almost-everywhere value is finite.
+
+\subsection{Covers and the almost-everywhere value}
+
+The interval bound of Section 2 gives a cover of $\cA_n(A)$ by cells of length at most $\ell_n=n^{-\zeta}$ with expected number at most $n^{\zeta-\rho+o(1)}$, where $\rho=I A^{-3/2}$. Thus if $\rho>\zeta+\tau$ the cells are eventually absent along the sequence, almost surely. For $0<s\le1$ with $s>D(A)$ the expected sum of the $s$th powers of the cell lengths over all sizes is finite, by comparison with
+\[
+                      \sum_k n_k^{\zeta(1-s)-\rho+o(1)} .
+\]
+It follows that the limsup has Hausdorff dimension at most $\min(1,\max(0,D(A)))$. These bounds hold simultaneously for positive rational $A$ by countable intersection, hence for all $A>0$ by enlarging the threshold slightly. In particular $Z_*\ge A_-$ everywhere, and the same dimension upper bound holds for $\{Z_*\le A\}$ since this set is contained in every limsup at a strictly larger threshold. Taking countably many $A<A_+$ gives $Z_*\ge A_+$ almost everywhere.
+
+Suppose $\tau>0$. For any $A>A_+$ choose $\rho<b<\tau$. Infinitely many dyadic integers $N$ have at least $N^b$ of the $n_k$ in $[N,2N)$. Otherwise summing over dyadic blocks gives convergence of $\sum_k n_k^{-b'}$ for every $b'>b$, contradicting the definition of $\tau$. Partition $[0,1]$ into at most $1+(2N)^\zeta$ intervals of length at most $(2N)^{-\zeta}$. On a fixed interval of length $h$, the union of all graphs of size $n$ over the interval is an independent-edge graph with edge probability
+\begin{equation}\label{eq:union}
+                       1-(1-p)\exp(-pn^\gamma h).
+\end{equation}
+Indeed, rings assigning a present edge form a Poisson process of rate $pn^\gamma$. For $n\in[N,2N)$ this probability stays in a bounded critical window since $h\le n^{-\zeta}$. By \eqref{eq:single} the union has largest component at most $A d_n$ with probability $N^{-\rho+o(1)}$, uniformly over the intervals and sizes. Such an event covers the whole interval by $\cA_n(A)$. Independence across sizes bounds the probability of failing to cover some interval by
+\[
+           \big(1+(2N)^\zeta\big)\exp\{-N^{b-\rho+o(1)}\}.
+\]
+This is summable over the chosen dyadic blocks. Applying Borel--Cantelli and decreasing rational $A$ to $A_+$ gives $Z_*\le A_+$ everywhere. When $\tau=0$ this upper bound is automatic.
+
+\subsection{Intervals entirely below a threshold}
+
+To obtain lower bounds at exceptional times we will use intervals on which the union graph itself has small largest component. Fix $A>A_-$ and $0<s<\min(1,D(A))$. Choose
+\[
+   0<\omega<\min\{1/3,\ \zeta(1-s),\ \zeta(1-s)-\rho+\tau\}.
+\]
+These inequalities are feasible by the choice of $s$. Put $\alpha=1/3-\omega$, $\Delta=n^{-\gamma-\alpha}=n^{-\zeta+\omega}$ and $\ell=\ell_n$. Use the intervals
+\[
+       B_{n,j}=(j\Delta,j\Delta+\ell),
+             \qquad j\ge1,\quad j\Delta+\ell\le1.
+\]
+Select $B_{n,j}$ if the union graph on its closure has largest component at most $A d_n$. Write $B_{n,j}^{(s)}$ for the interval of the same center and radius $(\ell/2)^s$.
+
+\begin{lemma}\label{lem:inflated}
+Almost surely the limsup of the selected $B_{n,j}^{(s)}$ along $n=n_k$ has full Lebesgue measure in $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+For each $j$ condition on the graph history through $(j-1)\Delta+\ell$. The gap to the next interval is $\Delta-\ell$, so the refresh probability in the gap is
+\[
+       \eps=1-\exp\{-n^\gamma(\Delta-\ell)\}\sim n^{-\alpha}.
+\]
+Use the common subgraph of Section 2 for this gap. Given the common subgraph, the union over the next interval is its completion with probability
+\[
+       p'_1=1-(1-\eps p)e^{-pn^\gamma\ell}
+\]
+on each absent edge, independently of the preceding observation. This follows from the fresh Poisson processes on the interval and the coupling for its left endpoint. Thus the weights in \eqref{eq:contract} stay the same and the completion parameter becomes
+\[
+                  q'=q+n^{4/3}p n^\gamma\ell=q+1+\lambda n^{-1/3}.
+\]
+On \eqref{eq:LP} the bounds \eqref{eq:weight} persist for $q'$. In fact $q'/q=1+O(1/q)$ and $q\asymp n^\omega$, so the cubic sum changes by $O(1/q)$ and the quadratic sum by $O(1)$. As in \eqref{eq:conditional}, the conditional probability of selection is at least $r_n=n^{-\rho-o(1)}$ on a good preceding graph. The stationary probability $e_n$ of a bad graph tends to zero. The Markov property gives the same bound given the full past through that observation.
+
+For any consecutive group of $m$ trials let $P$ be the probability of at least one selection. At each trial the probability of no previous selection in the group and a good preceding graph is at least $1-P-e_n$. By summing the disjoint probabilities of first selection,
+\begin{equation}\label{eq:firsthit}
+                     P\ge m r_n(1-P-e_n),\qquad
+                     P\ge (1-e_n)\frac{m r_n}{1+m r_n}.
+\end{equation}
+This estimate retains the correct order even when $m r_n\to0$.
+
+For fixed $t\in(0,1)$ the intervals with $t\in B_{n,j}^{(s)}$ form a consecutive group of size $m\asymp n^{\zeta(1-s)-\omega}$ for large $n$. The exponent in $m r_n=n^{\zeta(1-s)-\omega-\rho+o(1)}$ is strictly larger than $-\tau$. Hence the lower bounds in \eqref{eq:firsthit} sum to infinity over the sizes $n_k$. Indeed, for $\tau>0$ we may minorize them eventually by a constant times $n_k^{-b}$ for some $0<b<\tau$, and for $\tau=0$ they tend to one. The events at these sizes are independent. Borel--Cantelli followed by Fubini's theorem proves the lemma.
+\end{proof}
+
+\subsection{Exact levels by mass transference}
+
+Work on the event of probability one where the preceding upper bounds hold and Lemma~\ref{lem:inflated} holds for all admissible rational pairs $(A,s)$, choosing one $\omega$ for each pair. For each such pair every tail union of the selected original open intervals is dense in $[0,1]$. Indeed the enlarged intervals have limsup of full measure, and their radii tend to zero, so arbitrarily late original intervals occur within each open subinterval. By the Baire category theorem the simultaneous intersection of all these tail unions is a dense $G_\delta$ set. On this set $Z_*\le A$ for rational $A$ arbitrarily close to $A_-$ from above. Thus $Z_*=A_-$ there, and the dimension upper bound at $A_-$ is zero.
+
+Fix now any real $A\in(A_-,A_+)$ and put $d=D(A)\in(0,1)$. Choose rationals $A_j\downarrow A$ strictly above $A$ and rational $s_j$ with $d<s_j<\min(1,D(A_j))$. For each $j$, take a finite block of sizes after all preceding blocks such that the selected intervals for $(A_j,s_j)$ enlarged to exponent $s_j$ cover all but $2^{-j}$ of $[0,1]$ in Lebesgue measure. This is possible by the full-measure limsup property. Retain the original intervals in these blocks. Enlarging them instead to exponent $d$ gives larger intervals, and summability of the uncovered measures yields full Lebesgue measure for their enlarged limsup.
+
+The mass transference principle of Beresnevich and Velani \cite[Theorem 2]{BV}, in dimension one with gauge $r^d$, now gives infinite $\mathcal H^d$ measure for the original limsup in every nonempty open subinterval of $[0,1]$. To apply the whole-line formulation one can translate the intervals of block $j$ by each integer between $-j$ and $j$. The enlarged limsup then has full measure on the line, and the original limsup within $(0,1)$ is unchanged. Each block is finite and the radii tend to zero, as required.
+
+Every point of the original limsup has $Z_*\le A$, because the thresholds $A_j$ decrease to $A$. The set $\{Z_*<A\}$ has zero $\mathcal H^d$ measure by taking the countable union of $\{Z_*\le B\}$ over rational $0<B<A$ and using the strict dimension upper bound for each. This proves the assertion about exact levels for every $A$ on the same event of probability one. Finally $\{Z_*=B\}$ is contained in $\limsup_k\cA_{n_k}(A)$ whenever $B<A$. Letting interior levels $B$ increase to $A$ or to $A_+$ as appropriate proves the remaining dimension lower bounds and completes Theorem~\ref{th:spectrum}.
+
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to seek substantial open problems in the research literature and to give priority to complete solutions, leaving the choice of the individual problem and the method to Astra. For this paper Astra selected the minimum problem of Roberts and Şengül, developed the weighted lower-tail argument and the proofs of the dynamical and level-set results, checked the derivations and drafted the manuscript.
+
+\Needspace{25\baselineskip}
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BV}
+V. Beresnevich and S. Velani.
+A mass transference principle and the Duffin--Schaeffer conjecture for Hausdorff measures.
+\emph{Ann. of Math.} \textbf{164} (2006), 971--992. \arxiv{math/0412141}.
+
+\bibitem{BBR}
+S. Bhamidi, A. Budhiraja and S. Ray.
+The sharp dynamical maximum of the critical Erdős–Rényi random graph.
+\arxiv{2612.07606} (2026).
+
+\bibitem{DA}
+U. De Ambroggio.
+Small maximal clusters are very unlikely in many critical random graphs.
+\arxiv{2406.12451v4} (2026).
+
+\bibitem{FKR}
+J. Fernley, B. Kolesnik and M. I. Roberts.
+The fractal dimension of the exceptional times of the critical dynamical Erdős–Rényi graph.
+\arxiv{2612.13603} (2026).
+
+\bibitem{Limic}
+V. Limic.
+The eternal multiplicative coalescent encoding via excursions of Lévy-type processes.
+\emph{Bernoulli} \textbf{25} (2019), 2479--2507. \arxiv{1812.04436}.
+
+\bibitem{LP}
+E. Lubetzky and Y. Peled.
+Noise sensitivity of critical random graphs.
+\emph{Israel J. Math.} \textbf{252} (2022), 187--214. \arxiv{2009.01707}.
+
+\bibitem{Pittel}
+B. Pittel.
+On the largest component of the random graph at a nearcritical stage.
+\emph{J. Combin. Theory Ser. B} \textbf{82} (2001), 237--269.
+
+\bibitem{RS}
+M. I. Roberts and B. Şengül.
+Exceptional times of the critical dynamical Erdős–Rényi graph.
+\emph{Ann. Appl. Probab.} \textbf{28} (2018), 2275--2308. \arxiv{1610.06000}.
+\end{thebibliography}
+\end{document}
